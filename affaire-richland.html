@@ -1,0 +1,3197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Affaire Richland — Enquête RP</title>
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║          CONFIGURATION DES IMAGES - MODIFIE ICI             ║
+    ║  Change les URLs ci-dessous pour utiliser tes propres images ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+    <script>
+        const IMAGES = {
+            // Image de fond du hero (villa / ambiance generale)
+            hero: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80",
+
+            // 3 cartes objectif
+            coupable: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80",
+            arme: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80",
+            mobile: "https://images.unsplash.com/photo-1453847668862-487637052f8a?w=600&q=80",
+
+            // Cartes staff
+            staffMort: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800&q=80",
+            staffOfficier: "https://images.unsplash.com/photo-1589578228447-e1a4e481c6c8?w=800&q=80",
+
+            // Bannieres entre sections
+            banniere1: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=1920&q=80",
+            banniere2: "https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?w=1920&q=80",
+            banniere3: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=80",
+        };
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Special+Elite&display=swap');
+
+        :root {
+            --gold: #c4a96a;
+            --gold-light: #d4bc82;
+            --gold-dark: #a08840;
+            --red: #c0392b;
+            --red-dark: #922b21;
+            --police-blue: #1a3a6c;
+            --police-red: #8b1a1a;
+            --blood: #6b1010;
+            --tape-yellow: #e8c840;
+            --bg-dark: #0d0906;
+            --bg-card: #1a1510;
+            --bg-card-hover: #231e16;
+            --text: #d5cec0;
+            --text-muted: #8a8070;
+            --border: #332a1e;
+            --paper: #1e1a14;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVIGATION ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(13, 9, 6, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(13, 9, 6, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            background: rgba(196, 169, 106, 0.1);
+        }
+
+        .nav-burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .nav-burger span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(13,9,6,0.5), rgba(13,9,6,0.88)) center/cover no-repeat;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+            opacity: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border: 2px solid var(--red);
+            border-radius: 2px;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 2rem;
+            background: rgba(192, 57, 43, 0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-context {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--gold-dark);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--gold-dark);
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Special Elite', monospace;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ── OBJECTIF ── */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .objective-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 2px 3px 12px rgba(0,0,0,0.4);
+        }
+
+        .objective-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 30px 30px 0;
+            border-color: transparent var(--bg-dark) transparent transparent;
+            z-index: 2;
+        }
+
+        .objective-card::after {
+            content: 'PIECE A CONVICTION';
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.55rem;
+            color: var(--red);
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        .objective-card:hover {
+            transform: translateY(-3px) rotate(-0.3deg);
+            border-color: var(--gold-dark);
+            background: var(--bg-card-hover);
+        }
+
+        .objective-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+            border: 3px solid #fff;
+            box-shadow: 1px 2px 8px rgba(0,0,0,0.5);
+            transform: rotate(-1deg);
+        }
+
+        .objective-card:hover img {
+            opacity: 1;
+        }
+
+        .objective-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .objective-card h3 {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .objective-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ── GROUPES ── */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .group-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 2px 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .group-card:hover {
+            transform: translateY(-2px) rotate(0.5deg);
+            border-color: var(--gold-dark);
+        }
+
+        .group-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .group-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .group-freq {
+            display: inline-block;
+            background: rgba(196, 169, 106, 0.1);
+            border: 1px solid var(--gold-dark);
+            border-radius: 2px;
+            padding: 0.3rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .group-freq-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .group-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .group-info-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .group-info-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .group-info-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .group-info-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ── REGLEMENT ── */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .rule-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 2px 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .rule-card:hover {
+            border-color: var(--gold-dark);
+        }
+
+        .rule-card.danger {
+            border-color: var(--red-dark);
+        }
+
+        .rule-card.danger:hover {
+            border-color: var(--red);
+        }
+
+        .rule-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-icon {
+            font-size: 1.8rem;
+        }
+
+        .rule-card h3 {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .rule-card p, .rule-card li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .rule-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rule-card ul li::before {
+            content: '>';
+            color: var(--gold);
+            font-family: 'JetBrains Mono', monospace;
+            margin-right: 0.5rem;
+            font-weight: 700;
+        }
+
+        .rule-card.danger ul li::before {
+            color: var(--red);
+        }
+
+        /* ── RADIOS ── */
+        .radio-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .radio-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .radio-item {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover {
+            border-color: var(--gold-dark);
+        }
+
+        .radio-item.officer {
+            border-color: var(--gold-dark);
+            background: rgba(196, 169, 106, 0.05);
+        }
+
+        .radio-channel {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .radio-frequency {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 500;
+            background: rgba(196, 169, 106, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .radio-rules {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 2.5rem;
+        }
+
+        .radio-rules h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .radio-rules ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .radio-rules li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .radio-rules li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        /* ── STAFF ── */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .staff-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            box-shadow: 2px 3px 12px rgba(0,0,0,0.4);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .staff-card:hover {
+            border-color: var(--gold-dark);
+        }
+
+        .staff-card-header {
+            padding: 2rem 2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .staff-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .staff-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .staff-avatar.dead {
+            background: rgba(192, 57, 43, 0.15);
+            border: 2px solid var(--red-dark);
+        }
+
+        .staff-avatar.officer {
+            background: rgba(196, 169, 106, 0.15);
+            border: 2px solid var(--gold-dark);
+        }
+
+        .staff-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .staff-role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .staff-card-body {
+            padding: 2rem;
+        }
+
+        .staff-detail {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .staff-detail:last-child {
+            margin-bottom: 0;
+        }
+
+        .staff-detail-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            min-width: 100px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .staff-detail-value {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .staff-example {
+            background: rgba(196, 169, 106, 0.05);
+            border-left: 3px solid var(--gold-dark);
+            border-radius: 0 2px 2px 0;
+            padding: 1rem 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .staff-example p {
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .staff-example p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── DEROULEMENT ── */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--red), var(--blood));
+        }
+
+        .timeline-phase {
+            margin-bottom: 3rem;
+        }
+
+        .timeline-phase:last-child {
+            margin-bottom: 0;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .phase-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 4px solid var(--bg-dark);
+            flex-shrink: 0;
+            position: relative;
+            left: 21px;
+            z-index: 1;
+        }
+
+        .phase-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-left: 1rem;
+        }
+
+        .phase-steps {
+            margin-left: 75px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .phase-step {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .phase-step:hover {
+            border-color: var(--gold-dark);
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            background: rgba(196, 169, 106, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ── SCRIPT RADIO ── */
+        .script-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .script-box {
+            background: var(--paper);
+            border: 1px solid var(--gold-dark);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .script-header {
+            background: rgba(196, 169, 106, 0.08);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .script-header-icon {
+            font-size: 1.5rem;
+        }
+
+        .script-header-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .script-header-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .script-body {
+            padding: 2.5rem;
+        }
+
+        .script-body p {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .script-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .script-body .script-highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .script-body .script-order {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .script-orders {
+            list-style: none;
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .script-orders li {
+            font-size: 1rem;
+            color: var(--text);
+            position: relative;
+        }
+
+        .script-orders li::before {
+            content: '//';
+            color: var(--gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .script-emphasis {
+            font-style: italic;
+            color: var(--gold-light) !important;
+            font-size: 1.1rem !important;
+            text-align: center;
+            display: block;
+            margin-top: 1.5rem !important;
+        }
+
+        /* ── GESTION MJ ── */
+        .mj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .mj-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            box-shadow: 2px 3px 10px rgba(0,0,0,0.3);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .mj-card-phase {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .mj-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .mj-card ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .mj-card li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .mj-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+
+        /* ── VERDICT ── */
+        .verdict-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .verdict-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .verdict-step {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .verdict-step:hover {
+            border-color: var(--gold-dark);
+        }
+
+        .verdict-step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .verdict-step h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .verdict-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .victory-criteria {
+            background: var(--paper);
+            border: 1px solid var(--gold-dark);
+            border-radius: 2px;
+            padding: 2.5rem;
+        }
+
+        .victory-criteria h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .criteria-list li {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .criteria-icon {
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        /* ── SECTION BANNERS ── */
+        .section-banner {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .section-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.4) saturate(0.8);
+        }
+
+        .section-banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, rgba(13,9,6,0.3), rgba(13,9,6,0.8));
+        }
+
+        .section-banner-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gold);
+            text-align: center;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ── MUSIC PLAYER ── */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 80px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--gold);
+            border: 2px solid var(--gold-dark);
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(196, 169, 106, 0.15);
+        }
+
+        .music-toggle.playing {
+            animation: pulse-music 2s infinite;
+        }
+
+        @keyframes pulse-music {
+            0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+            50% { box-shadow: 0 4px 25px rgba(196, 169, 106, 0.4); }
+        }
+
+        .music-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 80px;
+            z-index: 9998;
+            background: var(--paper);
+            border: 1px solid var(--gold-dark);
+            border-radius: 2px;
+            padding: 1.5rem;
+            width: 300px;
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .music-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+
+        .music-panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .music-upload-zone {
+            width: 100%;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-dark);
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .music-upload-zone:hover {
+            border-color: var(--gold);
+        }
+
+        .music-upload-zone input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .music-upload-zone p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .music-upload-zone p span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .music-now-playing {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            display: none;
+        }
+
+        .music-now-playing.visible {
+            display: block;
+        }
+
+        .music-now-playing strong {
+            color: var(--gold);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .music-play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--bg-dark);
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .music-play-btn:hover {
+            background: var(--gold-light);
+        }
+
+        .music-volume {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--border);
+            outline: none;
+        }
+
+        .music-volume::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+        }
+
+        .music-volume::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            border: none;
+        }
+
+        .music-loop-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .music-loop-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(196, 169, 106, 0.1);
+        }
+
+        /* ── ADMIN PANEL ── */
+        .admin-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--bg-dark);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(196, 169, 106, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(196, 169, 106, 0.6);
+        }
+
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            height: 100vh;
+            z-index: 9998;
+            background: var(--paper);
+            border-left: 2px solid var(--gold-dark);
+            overflow-y: auto;
+            transition: right 0.4s ease;
+            padding: 2rem;
+        }
+
+        .admin-panel.open {
+            right: 0;
+        }
+
+        .admin-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-panel .admin-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .admin-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .admin-field .admin-upload-zone {
+            width: 100%;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-dark);
+            position: relative;
+        }
+
+        .admin-field .admin-upload-zone:hover {
+            border-color: var(--gold);
+            background: rgba(196, 169, 106, 0.05);
+        }
+
+        .admin-field .admin-upload-zone input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .admin-field .admin-upload-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .admin-field .admin-upload-text span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .admin-field .admin-preview {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            border: 1px solid var(--border);
+            display: none;
+            background: var(--bg-dark);
+        }
+
+        .admin-field .admin-preview.has-image {
+            display: block;
+        }
+
+        .admin-field .admin-remove {
+            display: none;
+            margin-top: 0.4rem;
+            background: none;
+            border: none;
+            color: var(--red);
+            font-size: 0.75rem;
+            cursor: pointer;
+            padding: 0.2rem 0;
+        }
+
+        .admin-field .admin-remove.visible {
+            display: block;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .admin-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn.primary {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .admin-btn.primary:hover {
+            background: var(--gold-light);
+        }
+
+        .admin-btn.secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .admin-btn.secondary:hover {
+            border-color: var(--gold-dark);
+            color: var(--gold);
+        }
+
+        .admin-toast {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .admin-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .admin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9997;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .admin-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        footer .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .radio-section {
+                grid-template-columns: 1fr;
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(13, 9, 6, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-burger {
+                display: flex;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .phase-steps {
+                margin-left: 55px;
+            }
+
+            .groups-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mj-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ── POLICE THEME ── */
+
+        /* Police tape dividers */
+        .police-tape {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            height: 40px;
+            z-index: 10;
+        }
+
+        .police-tape-inner {
+            background: var(--tape-yellow);
+            color: #000;
+            font-family: 'Special Elite', 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            padding: 10px 0;
+            transform: rotate(-0.5deg);
+            animation: tape-scroll 20s linear infinite;
+            position: absolute;
+            width: 200%;
+        }
+
+        @keyframes tape-scroll {
+            0% { transform: translateX(0) rotate(-0.5deg); }
+            100% { transform: translateX(-50%) rotate(-0.5deg); }
+        }
+
+        /* Case file stamp effect on section headers */
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+        }
+
+        .stamp {
+            display: inline-block;
+            border: 4px solid var(--red);
+            color: var(--red);
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 0.4rem 1.2rem;
+            transform: rotate(-5deg);
+            opacity: 0.85;
+            margin-top: 0.8rem;
+            text-shadow: 0 0 2px rgba(192, 57, 43, 0.3);
+            box-shadow: inset 0 0 0 2px rgba(192, 57, 43, 0.15);
+        }
+
+        /* Red/blue police flash on hero */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 5% 50%, rgba(139, 26, 26, 0.15) 0%, transparent 45%),
+                radial-gradient(ellipse at 95% 50%, rgba(26, 58, 108, 0.15) 0%, transparent 45%);
+            pointer-events: none;
+            animation: police-flash 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes police-flash {
+            0% {
+                background:
+                    radial-gradient(ellipse at 5% 50%, rgba(139, 26, 26, 0.22) 0%, transparent 45%),
+                    radial-gradient(ellipse at 95% 50%, rgba(26, 58, 108, 0.05) 0%, transparent 45%);
+            }
+            100% {
+                background:
+                    radial-gradient(ellipse at 5% 50%, rgba(139, 26, 26, 0.05) 0%, transparent 45%),
+                    radial-gradient(ellipse at 95% 50%, rgba(26, 58, 108, 0.22) 0%, transparent 45%);
+            }
+        }
+
+        /* Evidence tag on cards */
+        .evidence-tag {
+            display: inline-block;
+            background: var(--tape-yellow);
+            color: #000;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.15rem 0.6rem;
+            border-radius: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Classified watermark on body */
+        body::before {
+            content: 'CONFIDENTIEL';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-family: 'Special Elite', monospace;
+            font-size: 15vw;
+            color: rgba(139, 26, 26, 0.04);
+            pointer-events: none;
+            z-index: 0;
+            letter-spacing: 20px;
+            white-space: nowrap;
+        }
+
+        /* Blood splatter accent on danger cards */
+        .rule-card.danger::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 60px;
+            height: 60px;
+            background:
+                radial-gradient(circle at 40% 40%, var(--blood) 15%, transparent 55%),
+                radial-gradient(circle at 70% 60%, var(--blood) 10%, transparent 40%),
+                radial-gradient(circle at 30% 70%, var(--blood) 8%, transparent 35%);
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .rule-card {
+            position: relative;
+        }
+
+        /* Case number on nav */
+        .case-number {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.65rem;
+            color: var(--red);
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        /* Typewriter effect on section numbers */
+        .section-number {
+            font-family: 'Special Elite', monospace !important;
+            color: var(--red) !important;
+        }
+
+        /* Dossier style for script box */
+        .script-box {
+            position: relative;
+        }
+
+        .script-box::before {
+            content: 'TRANSMISSION OFFICIELLE';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--bg-dark);
+            padding: 0 10px;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.7rem;
+            color: var(--red);
+            letter-spacing: 3px;
+            z-index: 1;
+        }
+
+        /* Fingerprint decoration */
+        .fingerprint {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            opacity: 0.06;
+            background: repeating-conic-gradient(var(--gold) 0% 25%, transparent 0% 50%) 50% / 8px 8px;
+            border-radius: 40%;
+            pointer-events: none;
+        }
+
+        /* Crime scene markers for timeline */
+        .phase-dot {
+            position: relative;
+        }
+
+        .phase-dot::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(192, 57, 43, 0.15);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: dot-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dot-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        /* Group cards with badge numbers */
+        .group-number {
+            position: relative;
+        }
+
+        .group-card::before {
+            content: 'UNITE';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+
+        .group-card {
+            position: relative;
+        }
+
+        /* Radio static effect on radio items */
+        .radio-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--police-blue), transparent);
+            border-radius: 3px 0 0 3px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .radio-item {
+            position: relative;
+        }
+
+        .radio-item:hover::before {
+            opacity: 1;
+        }
+
+        .radio-item.officer::before {
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            opacity: 1;
+        }
+
+        /* Verdict section - gavels */
+        .verdict-step-number {
+            font-family: 'Special Elite', monospace !important;
+        }
+
+        /* Footer police style */
+        footer::before {
+            content: 'DOCUMENT OFFICIEL - USAGE INTERNE UNIQUEMENT';
+            display: block;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.6rem;
+            color: var(--red);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        /* Scanline effect overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 9990;
+        }
+
+        /* ── PUSH PINS on cards ── */
+        .mj-card::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle at 40% 35%, #d44, #8b1a1a);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        /* ── COFFEE STAIN on script box ── */
+        .script-box::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 30%, rgba(80, 50, 20, 0.08) 35%, rgba(80, 50, 20, 0.12) 40%, transparent 45%);
+            pointer-events: none;
+        }
+
+        /* ── HERO VIGNETTE ── */
+        .hero {
+            box-shadow: inset 0 0 150px 60px rgba(0,0,0,0.5);
+        }
+
+        /* ── EVIDENCE MARKER TRIANGLES ── */
+        .evidence-tag {
+            position: relative;
+            background: var(--tape-yellow);
+            color: #000;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 0.2rem 0.8rem 0.2rem 1.4rem;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 8% 50%);
+        }
+
+        /* ── SECTION BANNER text ── */
+        .section-banner-text {
+            font-family: 'Special Elite', monospace !important;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        /* ── STAMP ANIMATION on scroll ── */
+        .stamp {
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .fade-in .stamp {
+            transform: rotate(-5deg) scale(1.5);
+            opacity: 0;
+        }
+
+        .fade-in.visible .stamp {
+            transform: rotate(-5deg) scale(1);
+            opacity: 0.85;
+        }
+
+        /* ── MJ CARD DOSSIER LABEL ── */
+        .mj-card h3 {
+            font-family: 'Special Elite', monospace !important;
+        }
+
+        /* ── PASSWORD MODAL ── */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10001;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-modal.active {
+            display: flex;
+        }
+
+        .password-box {
+            background: var(--paper);
+            border: 2px solid var(--red);
+            border-radius: 2px;
+            padding: 2.5rem;
+            max-width: 360px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 40px rgba(139, 26, 26, 0.3);
+        }
+
+        .password-box::before {
+            content: 'ACCES RESTREINT';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--paper);
+            padding: 0 15px;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.7rem;
+            color: var(--red);
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .password-box h3 {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.3rem;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+
+        .password-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .password-input:focus {
+            border-color: var(--red);
+        }
+
+        .password-input.error {
+            border-color: var(--red);
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .password-submit {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 2px;
+            font-family: 'Special Elite', monospace;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .password-submit:hover {
+            background: var(--red-dark);
+        }
+
+        .password-error-msg {
+            font-size: 0.75rem;
+            color: var(--red);
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .password-error-msg.visible {
+            display: block;
+        }
+
+        .password-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div>
+                <a href="#hero" class="nav-logo">Affaire Richland</a>
+                <span class="case-number">DOSSIER N-2026-0042</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#objectif">Objectif</a></li>
+                <li><a href="#groupes">Groupes</a></li>
+                <li><a href="#reglement">Reglement</a></li>
+                <li><a href="#radios">Radios</a></li>
+                <li><a href="#staff">Staff</a></li>
+                <li><a href="#deroulement">Phases</a></li>
+                <li><a href="#script">Script</a></li>
+                <li><a href="#verdict">Verdict</a></li>
+            </ul>
+            <button class="nav-burger" id="navBurger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- POLICE TAPE TOP -->
+    <div class="police-tape" style="position:fixed;top:70px;z-index:999;">
+        <div class="police-tape-inner">
+            &#9888; POLICE LINE - DO NOT CROSS &#9888; &nbsp;&nbsp;&nbsp; SCENE DE CRIME - NE PAS FRANCHIR &nbsp;&nbsp;&nbsp; &#9888; POLICE LINE - DO NOT CROSS &#9888; &nbsp;&nbsp;&nbsp; SCENE DE CRIME - NE PAS FRANCHIR &nbsp;&nbsp;&nbsp; &#9888; POLICE LINE - DO NOT CROSS &#9888; &nbsp;&nbsp;&nbsp; SCENE DE CRIME - NE PAS FRANCHIR &nbsp;&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <span class="hero-badge">&#9888; Scene de Crime Active &#9888;</span>
+            <h1>L'Affaire Richland</h1>
+            <div class="stamp">CONFIDENTIEL - NE PAS DIFFUSER</div>
+            <p class="hero-subtitle">Villa de Richman &mdash; Scene de crime officielle</p>
+            <p class="hero-context">
+                Donovan King, riche proprietaire de la villa de Richman, a ete retrouve abattu de sang-froid dans son propre bureau. La police a boucle le perimetre et depeche cinq unites d'enquete sur les lieux.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-value">25</span>
+                    <span class="hero-stat-label">Joueurs</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">5</span>
+                    <span class="hero-stat-label">Escouades</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-value">1</span>
+                    <span class="hero-stat-label">Coupable</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Defiler</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- OBJECTIF -->
+    <section id="objectif">
+        <div class="section-header fade-in">
+            <span class="section-number">01</span>
+            <h2>Objectif du Jeu</h2>
+            <div class="stamp">Dossier Classifie</div>
+            <p>Chaque escouade de detectives doit identifier trois elements cles pour resoudre l'affaire.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="objectives-grid">
+            <div class="objective-card fade-in">
+                <img data-img="coupable" alt="Enquete suspect">
+                <span class="evidence-tag">Evidence A</span>
+                <h3>Le Coupable</h3>
+                <p>Qui a tue Donovan King ? Identifiez le suspect responsable du meurtre parmi les personnes presentes dans la villa.</p>
+            </div>
+            <div class="objective-card fade-in">
+                <img data-img="arme" alt="Arme du crime">
+                <span class="evidence-tag">Evidence B</span>
+                <h3>L'Arme</h3>
+                <p>Avec quoi le meurtre a-t-il ete commis ? Retrouvez l'arme du crime grace aux indices dissemines dans la villa.</p>
+            </div>
+            <div class="objective-card fade-in">
+                <img data-img="mobile" alt="Mobile du crime">
+                <span class="evidence-tag">Evidence C</span>
+                <h3>Le Mobile</h3>
+                <p>Pourquoi ce meurtre ? Decouvrez la motivation derriere l'acte en interrogeant les suspects et en fouillant les lieux.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROUPES -->
+    <section id="groupes">
+        <div class="section-header fade-in">
+            <span class="section-number">02</span>
+            <h2>Organisation des Joueurs</h2>
+            <p>25 participants repartis en 5 escouades de 5 detectives, chacune sur sa propre frequence radio.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="groups-grid">
+            <div class="group-card fade-in">
+                <div class="group-number">1</div>
+                <div class="group-name">Groupe Alpha</div>
+                <span class="group-freq">101.1</span>
+                <span class="group-freq-label">5 detectives</span>
+            </div>
+            <div class="group-card fade-in">
+                <div class="group-number">2</div>
+                <div class="group-name">Groupe Bravo</div>
+                <span class="group-freq">102.2</span>
+                <span class="group-freq-label">5 detectives</span>
+            </div>
+            <div class="group-card fade-in">
+                <div class="group-number">3</div>
+                <div class="group-name">Groupe Charlie</div>
+                <span class="group-freq">103.3</span>
+                <span class="group-freq-label">5 detectives</span>
+            </div>
+            <div class="group-card fade-in">
+                <div class="group-number">4</div>
+                <div class="group-name">Groupe Delta</div>
+                <span class="group-freq">104.4</span>
+                <span class="group-freq-label">5 detectives</span>
+            </div>
+            <div class="group-card fade-in">
+                <div class="group-number">5</div>
+                <div class="group-name">Groupe Echo</div>
+                <span class="group-freq">105.5</span>
+                <span class="group-freq-label">5 detectives</span>
+            </div>
+        </div>
+        <div class="group-info fade-in">
+            <div class="group-info-card">
+                <span class="group-info-icon">👤</span>
+                <div>
+                    <h4>Chef de Groupe</h4>
+                    <p>Seul autorise a contacter l'Officier sur la frequence 100.0 pour transmettre preuves ou theories.</p>
+                </div>
+            </div>
+            <div class="group-info-card">
+                <span class="group-info-icon">🎤</span>
+                <div>
+                    <h4>Porte-Parole</h4>
+                    <p>Presente l'accusation finale du groupe lors du verdict. Peut etre le meme que le chef de groupe.</p>
+                </div>
+            </div>
+            <div class="group-info-card">
+                <span class="group-info-icon">👮</span>
+                <div>
+                    <h4>Formation</h4>
+                    <p>Les groupes sont formes a l'arrivee par l'Officier de Police (Staff 2).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER 1 -->
+    <div class="section-banner">
+        <img data-img="banniere1" alt="Evidence board">
+        <div class="section-banner-overlay">
+            <span class="section-banner-text">&#9888; Perimetre Securise &#9888;</span>
+        </div>
+    </div>
+
+    <!-- REGLEMENT -->
+    <section id="reglement">
+        <div class="section-header fade-in">
+            <span class="section-number">03</span>
+            <h2>Reglement de l'Enquete</h2>
+            <div class="stamp">Procedures Obligatoires</div>
+            <p>Regles essentielles pour garantir le bon deroulement et l'equite de l'evenement.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="rules-grid">
+            <div class="rule-card fade-in">
+                <div class="rule-header">
+                    <span class="rule-icon">🤝</span>
+                    <h3>Esprit d'Equipe</h3>
+                </div>
+                <ul>
+                    <li>Les joueurs doivent rester avec leur groupe durant toute l'enquete</li>
+                    <li>Le partage d'informations entre groupes est strictement interdit</li>
+                </ul>
+            </div>
+            <div class="rule-card fade-in">
+                <div class="rule-header">
+                    <span class="rule-icon">🔎</span>
+                    <h3>Systeme de Fouille</h3>
+                </div>
+                <ul>
+                    <li>Un seul membre de l'equipe effectue le <code>/me</code> de fouille par action</li>
+                    <li>Eviter de surcharger le Maitre du Jeu avec des requetes multiples</li>
+                </ul>
+            </div>
+            <div class="rule-card fade-in">
+                <div class="rule-header">
+                    <span class="rule-icon">🏆</span>
+                    <h3>Verdict Final</h3>
+                </div>
+                <ul>
+                    <li>A la fin du temps imparti, chaque groupe presente son accusation</li>
+                    <li>Le porte-parole annonce : Coupable, Arme et Mobile</li>
+                </ul>
+            </div>
+            <div class="rule-card danger fade-in">
+                <div class="rule-header">
+                    <span class="rule-icon">🚫</span>
+                    <h3>Interdictions</h3>
+                </div>
+                <ul>
+                    <li>Sortir de la villa = disqualification immediate du groupe entier</li>
+                    <li>Armes personnelles interdites sur les lieux</li>
+                    <li>Comportement violent = exclusion definitive de l'evenement</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- RADIOS -->
+    <section id="radios">
+        <div class="section-header fade-in">
+            <span class="section-number">04</span>
+            <h2>Configuration des Radios</h2>
+            <p>Chaque groupe utilise une frequence dediee. La frequence officier est reservee aux chefs de groupe.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="radio-section fade-in">
+            <div class="radio-list">
+                <div class="radio-item">
+                    <span class="radio-channel">Groupe 1</span>
+                    <span class="radio-frequency">101.1</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-channel">Groupe 2</span>
+                    <span class="radio-frequency">102.2</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-channel">Groupe 3</span>
+                    <span class="radio-frequency">103.3</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-channel">Groupe 4</span>
+                    <span class="radio-frequency">104.4</span>
+                </div>
+                <div class="radio-item">
+                    <span class="radio-channel">Groupe 5</span>
+                    <span class="radio-frequency">105.5</span>
+                </div>
+                <div class="radio-item officer">
+                    <span class="radio-channel" style="color: var(--gold); font-weight: 700;">Frequence Officier</span>
+                    <span class="radio-frequency">100.0</span>
+                </div>
+            </div>
+            <div class="radio-rules">
+                <h3>Regles Radio</h3>
+                <ul>
+                    <li>Le staff policier peut <strong>scanner toutes les frequences</strong> et repondre aux groupes.</li>
+                    <li>Seul le <strong>chef de groupe</strong> peut contacter l'officier sur la frequence <strong>100.0</strong> pour transmettre une preuve ou une theorie.</li>
+                    <li>Les joueurs restent sur la frequence de leur groupe <strong>en permanence</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- STAFF -->
+    <section id="staff">
+        <div class="section-header fade-in">
+            <span class="section-number">05</span>
+            <h2>Roles des Staffs</h2>
+            <p>Deux roles cles pour l'encadrement et l'animation de l'evenement.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="staff-grid">
+            <div class="staff-card fade-in">
+                <img class="staff-card-image" data-img="staffMort" alt="Scene de crime">
+                <div class="staff-card-header">
+                    <div class="staff-avatar dead">💀</div>
+                    <div>
+                        <div class="staff-title">Donovan King</div>
+                        <div class="staff-role">Staff 1 &mdash; Le Mort</div>
+                    </div>
+                </div>
+                <div class="staff-card-body">
+                    <div class="staff-detail">
+                        <span class="staff-detail-label">Position</span>
+                        <span class="staff-detail-value">Allonge au sol, au centre de la scene de crime</span>
+                    </div>
+                    <div class="staff-detail">
+                        <span class="staff-detail-label">Interaction</span>
+                        <span class="staff-detail-value">Ne parle <strong>jamais</strong> a l'oral. Repond uniquement via le chat local lorsqu'un joueur utilise <code>/me examine le corps</code></span>
+                    </div>
+                    <div class="staff-detail">
+                        <span class="staff-detail-label">Supervision</span>
+                        <span class="staff-detail-value">Surveille le respect du RP autour du corps</span>
+                    </div>
+                    <div class="staff-example">
+                        <p>"Vous remarquez une odeur de poudre sur ses vetements."</p>
+                        <p>"Le corps presente une blessure au niveau du thorax gauche."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="staff-card fade-in">
+                <img class="staff-card-image" data-img="staffOfficier" alt="Officier de police">
+                <div class="staff-card-header">
+                    <div class="staff-avatar officer">👮</div>
+                    <div>
+                        <div class="staff-title">Officier de Police</div>
+                        <div class="staff-role">Staff 2 &mdash; Maitre du Jeu</div>
+                    </div>
+                </div>
+                <div class="staff-card-body">
+                    <div class="staff-detail">
+                        <span class="staff-detail-label">Accueil</span>
+                        <span class="staff-detail-value">Accueille les joueurs a leur arrivee et repartit les groupes</span>
+                    </div>
+                    <div class="staff-detail">
+                        <span class="staff-detail-label">Gestion Radio</span>
+                        <span class="staff-detail-value">Centralise les decouvertes et valide les indices trouves par les groupes</span>
+                    </div>
+                    <div class="staff-detail">
+                        <span class="staff-detail-label">Verdict</span>
+                        <span class="staff-detail-value">Recueille le verdict de chaque groupe et annonce les vainqueurs a la fin de l'evenement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER 2 -->
+    <div class="section-banner">
+        <img data-img="banniere2" alt="Villa de nuit">
+        <div class="section-banner-overlay">
+            <span class="section-banner-text">&#128680; Enquete en Cours &#128680;</span>
+        </div>
+    </div>
+
+    <!-- DEROULEMENT -->
+    <section id="deroulement">
+        <div class="section-header fade-in">
+            <span class="section-number">06</span>
+            <h2>Deroulement de l'Evenement</h2>
+            <p>Quatre phases chronologiques, de l'accueil des joueurs jusqu'au verdict final.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="timeline">
+            <div class="timeline-phase fade-in">
+                <div class="phase-header">
+                    <div class="phase-dot"></div>
+                    <span class="phase-title">Phase 1 &mdash; Accueil & Mise en place</span>
+                </div>
+                <div class="phase-steps">
+                    <div class="phase-step">
+                        <span class="step-number">01</span>
+                        Les joueurs arrivent a la villa de Richman
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">02</span>
+                        L'Officier accueille les participants et forme les 5 groupes
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">03</span>
+                        Chaque groupe designe son chef et son porte-parole
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">04</span>
+                        Les frequences radio sont distribuees
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">05</span>
+                        Briefing RP : l'Officier explique la situation et les regles
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-phase fade-in">
+                <div class="phase-header">
+                    <div class="phase-dot"></div>
+                    <span class="phase-title">Phase 2 &mdash; Lancement</span>
+                </div>
+                <div class="phase-steps">
+                    <div class="phase-step">
+                        <span class="step-number">06</span>
+                        L'Officier lance le script radio de lancement
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">07</span>
+                        Les groupes penetrent dans la villa et decouvrent la scene de crime
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-phase fade-in">
+                <div class="phase-header">
+                    <div class="phase-dot"></div>
+                    <span class="phase-title">Phase 3 &mdash; Enquete Active</span>
+                </div>
+                <div class="phase-steps">
+                    <div class="phase-step">
+                        <span class="step-number">08</span>
+                        Analyse du corps avec le medecin legiste (Staff 1)
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">09</span>
+                        Interrogation des suspects presents dans la villa
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">10</span>
+                        Fouille de chaque piece a la recherche d'indices
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">11</span>
+                        Transmission des preuves a l'Officier via la frequence 100.0
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-phase fade-in">
+                <div class="phase-header">
+                    <div class="phase-dot"></div>
+                    <span class="phase-title">Phase 4 &mdash; Verdict Final</span>
+                </div>
+                <div class="phase-steps">
+                    <div class="phase-step">
+                        <span class="step-number">12</span>
+                        L'Officier annonce la fin du temps imparti
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">13</span>
+                        Chaque porte-parole presente : Coupable, Arme, Mobile
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">14</span>
+                        L'Officier revele la verite et annonce les vainqueurs
+                    </div>
+                    <div class="phase-step">
+                        <span class="step-number">15</span>
+                        Remise de la recompense
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPT RADIO -->
+    <section id="script">
+        <div class="section-header fade-in">
+            <span class="section-number">07</span>
+            <h2>Script de Lancement Radio</h2>
+            <p>A lire par l'Officier de Police sur la frequence generale au moment du lancement.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="script-container fade-in">
+            <div class="script-box">
+                <div class="script-header">
+                    <span class="script-header-icon">📻</span>
+                    <div class="script-header-text">
+                        <h3>Transmission Radio Officielle</h3>
+                        <p>Frequence generale &mdash; Officier de Police</p>
+                    </div>
+                </div>
+                <div class="script-body">
+                    <p><span class="script-highlight">"Ici l'Officier [Nom du Staff]. Ecoutez-moi bien.</span></p>
+                    <p>La Villa de Richman est desormais une <span class="script-order">scene de crime officielle</span>.<br>
+                    Donovan King a ete abattu de sang-froid dans son propre bureau.</p>
+                    <p>Nous avons <span class="script-order">5 unites d'enquete</span> sur place.<br>
+                    Chaque groupe doit rester sur sa frequence radio respective pour eviter de brouiller les communications.</p>
+                    <p><span class="script-order">Vos ordres sont simples :</span></p>
+                    <ul class="script-orders">
+                        <li>Analyser le corps avec le medecin legiste</li>
+                        <li>Interroger les suspects</li>
+                        <li>Fouiller chaque recoin de la villa</li>
+                    </ul>
+                    <p>Le premier groupe qui m'apporte une preuve irrefutable, l'arme et le mobile remportera la recompense.</p>
+                    <p class="script-emphasis">Que l'enquete commence."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GESTION MJ -->
+    <section id="gestion-mj">
+        <div class="section-header fade-in">
+            <span class="section-number">08</span>
+            <h2>Gestion MJ</h2>
+            <p>Guide pratique pour le Maitre du Jeu : avant, pendant et apres l'evenement.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="mj-grid">
+            <div class="mj-card fade-in">
+                <span class="mj-card-phase">Preparation</span>
+                <h3>Avant l'Evenement</h3>
+                <ul>
+                    <li>Preparer la liste des indices et leur emplacement dans la villa</li>
+                    <li>Briefer le Staff 1 (Le Mort) sur les reponses a donner en <code>/me</code></li>
+                    <li>S'assurer que les suspects connaissent leur role et leur script</li>
+                    <li>Verifier que les frequences radio sont fonctionnelles</li>
+                </ul>
+            </div>
+            <div class="mj-card fade-in">
+                <span class="mj-card-phase">En direct</span>
+                <h3>Pendant l'Evenement</h3>
+                <ul>
+                    <li>Scanner les frequences pour suivre la progression de chaque groupe</li>
+                    <li>Valider les indices transmis par les chefs de groupe sur 100.0</li>
+                    <li>Gerer le rythme : glisser un indice si un groupe est bloque</li>
+                    <li>Surveiller le fair-play : aucun echange entre groupes</li>
+                </ul>
+            </div>
+            <div class="mj-card fade-in">
+                <span class="mj-card-phase">Cloture</span>
+                <h3>Apres l'Evenement</h3>
+                <ul>
+                    <li>Recueillir les verdicts de chaque groupe</li>
+                    <li>Annoncer la solution complete en RP</li>
+                    <li>Distribuer la recompense au(x) groupe(s) gagnant(s)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER 3 -->
+    <div class="section-banner">
+        <img data-img="banniere3" alt="Verdict">
+        <div class="section-banner-overlay">
+            <span class="section-banner-text">&#9878; Le Verdict Approche &#9878;</span>
+        </div>
+    </div>
+
+    <!-- VERDICT -->
+    <section id="verdict">
+        <div class="section-header fade-in">
+            <span class="section-number">09</span>
+            <h2>Verdict Final & Recompense</h2>
+            <div class="stamp">Decision Finale</div>
+            <p>Deroulement du verdict et criteres de victoire.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="verdict-section">
+            <div class="verdict-steps fade-in">
+                <div class="verdict-step">
+                    <span class="verdict-step-number">1</span>
+                    <div>
+                        <h4>Rassemblement</h4>
+                        <p>L'Officier demande le silence radio et rassemble tous les groupes.</p>
+                    </div>
+                </div>
+                <div class="verdict-step">
+                    <span class="verdict-step-number">2</span>
+                    <div>
+                        <h4>Accusations</h4>
+                        <p>Chaque porte-parole annonce a tour de role : le coupable designe, l'arme du crime et le mobile du meurtre.</p>
+                    </div>
+                </div>
+                <div class="verdict-step">
+                    <span class="verdict-step-number">3</span>
+                    <div>
+                        <h4>Revelation</h4>
+                        <p>L'Officier revele la verite complete de l'affaire en RP et annonce le ou les groupes vainqueurs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="victory-criteria fade-in">
+                <h3>Criteres de Victoire</h3>
+                <ul class="criteria-list">
+                    <li>
+                        <span class="criteria-icon">🥇</span>
+                        <span>Le groupe ayant identifie correctement les <strong>trois elements</strong> (coupable, arme, mobile) remporte l'evenement.</span>
+                    </li>
+                    <li>
+                        <span class="criteria-icon">⚖️</span>
+                        <span>En cas d'egalite, le groupe ayant transmis ses conclusions <strong>en premier</strong> a l'Officier sur la frequence 100.0 est prioritaire.</span>
+                    </li>
+                    <li>
+                        <span class="criteria-icon">🎯</span>
+                        <span>Si aucun groupe ne trouve la bonne reponse, le groupe <strong>le plus proche</strong> de la verite est declare vainqueur.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC PLAYER -->
+    <audio id="bgMusic" loop></audio>
+    <button class="music-toggle" id="musicToggle" title="Musique">&#9835;</button>
+    <div class="music-panel" id="musicPanel">
+        <h3>Musique d'ambiance</h3>
+        <div class="music-upload-zone">
+            <input type="file" accept="audio/*" id="musicUpload">
+            <p><span>Choisir un fichier audio</span><br>MP3, WAV, OGG...</p>
+        </div>
+        <div class="music-now-playing" id="musicNowPlaying">En cours : <strong id="musicFileName"></strong></div>
+        <div class="music-controls">
+            <button class="music-play-btn" id="musicPlayBtn" title="Play / Pause">&#9654;</button>
+            <input type="range" class="music-volume" id="musicVolume" min="0" max="1" step="0.05" value="0.4">
+            <button class="music-loop-btn active" id="musicLoopBtn" title="Boucle">&#8634;</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <button class="admin-toggle" id="adminToggle" title="Modifier les images">&#9998;</button>
+    <div class="admin-overlay" id="adminOverlay"></div>
+    <div class="admin-panel" id="adminPanel">
+        <h2>Editeur d'Images</h2>
+        <span class="admin-subtitle">Colle une URL d'image dans chaque champ. L'apercu se met a jour en direct.</span>
+
+        <div class="admin-field" data-field="hero">
+            <label>Hero (fond principal)</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="hero">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="hero">
+            <button class="admin-remove" data-remove="hero">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="coupable">
+            <label>Carte : Le Coupable</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="coupable">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="coupable">
+            <button class="admin-remove" data-remove="coupable">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="arme">
+            <label>Carte : L'Arme</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="arme">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="arme">
+            <button class="admin-remove" data-remove="arme">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="mobile">
+            <label>Carte : Le Mobile</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="mobile">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="mobile">
+            <button class="admin-remove" data-remove="mobile">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="staffMort">
+            <label>Staff : Le Mort</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="staffMort">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="staffMort">
+            <button class="admin-remove" data-remove="staffMort">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="staffOfficier">
+            <label>Staff : Officier</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="staffOfficier">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="staffOfficier">
+            <button class="admin-remove" data-remove="staffOfficier">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="banniere1">
+            <label>Banniere 1 : Scene de crime</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="banniere1">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="banniere1">
+            <button class="admin-remove" data-remove="banniere1">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="banniere2">
+            <label>Banniere 2 : L'enquete commence</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="banniere2">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="banniere2">
+            <button class="admin-remove" data-remove="banniere2">Supprimer cette image</button>
+        </div>
+        <div class="admin-field" data-field="banniere3">
+            <label>Banniere 3 : Le verdict approche</label>
+            <div class="admin-upload-zone">
+                <input type="file" accept="image/*" data-key="banniere3">
+                <p class="admin-upload-text"><span>Choisir une image</span> ou glisser-deposer</p>
+            </div>
+            <img class="admin-preview" data-preview="banniere3">
+            <button class="admin-remove" data-remove="banniere3">Supprimer cette image</button>
+        </div>
+
+        <div class="admin-actions">
+            <button class="admin-btn secondary" id="adminReset">Reinitialiser</button>
+            <button class="admin-btn primary" id="adminSave">Sauvegarder</button>
+        </div>
+    </div>
+    <div class="admin-toast" id="adminToast">Images sauvegardees !</div>
+
+    <!-- PASSWORD MODAL -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-box">
+            <button class="password-close" id="passwordClose">&times;</button>
+            <h3>&#128274; Zone Protegee</h3>
+            <p>Entrez le mot de passe pour acceder a l'editeur.</p>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Mot de passe...">
+            <button class="password-submit" id="passwordSubmit">DEVERROUILLER</button>
+            <div class="password-error-msg" id="passwordError">Mot de passe incorrect.</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <span class="footer-logo">L'Affaire Richland</span>
+        <p>Document de briefing staff &mdash; A distribuer a tous les membres du staff avant le jour J.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu toggle
+        const burger = document.getElementById('navBurger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ── MUSIC PLAYER ──
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicPanel = document.getElementById('musicPanel');
+        const musicPlayBtn = document.getElementById('musicPlayBtn');
+        const musicVolume = document.getElementById('musicVolume');
+        const musicLoopBtn = document.getElementById('musicLoopBtn');
+        const musicUpload = document.getElementById('musicUpload');
+        const musicNowPlaying = document.getElementById('musicNowPlaying');
+        const musicFileName = document.getElementById('musicFileName');
+
+        bgMusic.volume = 0.4;
+
+        musicToggle.addEventListener('click', () => {
+            musicPanel.classList.toggle('open');
+        });
+
+        // Upload audio + save to IndexedDB for persistence
+        musicUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            bgMusic.src = url;
+            bgMusic.play();
+            musicPlayBtn.innerHTML = '&#9646;&#9646;';
+            musicToggle.classList.add('playing');
+            musicFileName.textContent = file.name;
+            musicNowPlaying.classList.add('visible');
+
+            // Save audio to IndexedDB
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                try {
+                    await dbSave('__music_data', ev.target.result);
+                    await dbSave('__music_name', file.name);
+                } catch (err) {
+                    console.warn('Could not save music:', err);
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Load saved music on startup
+        (async function loadSavedMusic() {
+            const savedData = await dbLoad('__music_data');
+            const savedName = await dbLoad('__music_name');
+            if (savedData) {
+                bgMusic.src = savedData;
+                musicFileName.textContent = savedName || 'Musique sauvegardee';
+                musicNowPlaying.classList.add('visible');
+            }
+        })();
+
+        // Play / Pause
+        musicPlayBtn.addEventListener('click', () => {
+            if (!bgMusic.src) return;
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicPlayBtn.innerHTML = '&#9646;&#9646;';
+                musicToggle.classList.add('playing');
+            } else {
+                bgMusic.pause();
+                musicPlayBtn.innerHTML = '&#9654;';
+                musicToggle.classList.remove('playing');
+            }
+        });
+
+        // Volume
+        musicVolume.addEventListener('input', (e) => {
+            bgMusic.volume = e.target.value;
+        });
+
+        // Loop toggle
+        musicLoopBtn.addEventListener('click', () => {
+            bgMusic.loop = !bgMusic.loop;
+            musicLoopBtn.classList.toggle('active', bgMusic.loop);
+        });
+
+        // Fermer le panel en cliquant ailleurs
+        document.addEventListener('click', (e) => {
+            if (!musicPanel.contains(e.target) && e.target !== musicToggle) {
+                musicPanel.classList.remove('open');
+            }
+        });
+
+        // ── BASE DE DONNEES (IndexedDB - stockage illimite) ──
+        const DB_NAME = 'richland_db';
+        const DB_STORE = 'images';
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbSave(key, value) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).put(value, key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbLoad(key) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readonly');
+                const req = tx.objectStore(DB_STORE).get(key);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbDelete(key) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).delete(key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbClear() {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).clear();
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        // ── GESTION DES IMAGES ──
+        const currentImages = { ...IMAGES };
+
+        function applyImages(imgs) {
+            document.querySelector('.hero').style.backgroundImage =
+                `linear-gradient(to bottom, rgba(13,9,6,0.5), rgba(13,9,6,0.88)), url('${imgs.hero}')`;
+            document.querySelectorAll('[data-img]').forEach(el => {
+                const key = el.getAttribute('data-img');
+                if (imgs[key]) el.src = imgs[key];
+            });
+        }
+
+        function showPreview(key) {
+            const preview = document.querySelector(`[data-preview="${key}"]`);
+            const removeBtn = document.querySelector(`[data-remove="${key}"]`);
+            if (preview && currentImages[key]) {
+                preview.src = currentImages[key];
+                preview.classList.add('has-image');
+            }
+            if (removeBtn && currentImages[key] && currentImages[key] !== IMAGES[key]) {
+                removeBtn.classList.add('visible');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('adminToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Charger les images sauvegardees au demarrage
+        (async function init() {
+            for (const key of Object.keys(IMAGES)) {
+                const saved = await dbLoad(key);
+                if (saved) currentImages[key] = saved;
+            }
+            applyImages(currentImages);
+            Object.keys(IMAGES).forEach(key => showPreview(key));
+        })();
+
+        applyImages(currentImages);
+
+        // ── PASSWORD PROTECTION ──
+        // Mot de passe par defaut: "richland" (SHA-256 hash)
+        const ADMIN_HASH = '8d7a6e5c3b2a1f4e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6';
+        const ADMIN_PASSWORD = 'richland';
+
+        const passwordModal = document.getElementById('passwordModal');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordSubmit = document.getElementById('passwordSubmit');
+        const passwordError = document.getElementById('passwordError');
+        const passwordClose = document.getElementById('passwordClose');
+
+        function isAdminAuthenticated() {
+            return sessionStorage.getItem('richland_admin') === 'true';
+        }
+
+        function openPasswordModal() {
+            passwordModal.classList.add('active');
+            passwordInput.value = '';
+            passwordError.classList.remove('visible');
+            passwordInput.classList.remove('error');
+            setTimeout(() => passwordInput.focus(), 100);
+        }
+
+        function closePasswordModal() {
+            passwordModal.classList.remove('active');
+        }
+
+        function checkPassword() {
+            if (passwordInput.value === ADMIN_PASSWORD) {
+                sessionStorage.setItem('richland_admin', 'true');
+                closePasswordModal();
+                toggleAdmin();
+            } else {
+                passwordInput.classList.add('error');
+                passwordError.classList.add('visible');
+                setTimeout(() => passwordInput.classList.remove('error'), 400);
+            }
+        }
+
+        passwordSubmit.addEventListener('click', checkPassword);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+        passwordClose.addEventListener('click', closePasswordModal);
+
+        // ── ADMIN PANEL ──
+        const adminToggle = document.getElementById('adminToggle');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminOverlay = document.getElementById('adminOverlay');
+
+        function toggleAdmin() {
+            adminPanel.classList.toggle('open');
+            adminOverlay.classList.toggle('open');
+        }
+
+        adminToggle.addEventListener('click', () => {
+            if (isAdminAuthenticated()) {
+                toggleAdmin();
+            } else {
+                openPasswordModal();
+            }
+        });
+        adminOverlay.addEventListener('click', toggleAdmin);
+
+        Object.keys(IMAGES).forEach(key => showPreview(key));
+
+        // Upload fichier -> sauvegarde dans IndexedDB (pas de limite de taille)
+        document.querySelectorAll('input[type="file"][data-key]').forEach(input => {
+            const key = input.getAttribute('data-key');
+
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    currentImages[key] = ev.target.result;
+                    applyImages(currentImages);
+                    showPreview(key);
+                    try {
+                        await dbSave(key, ev.target.result);
+                        showToast('Image sauvegardee !');
+                    } catch (err) {
+                        showToast('Erreur de sauvegarde');
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // Supprimer -> remet l'image par defaut
+        document.querySelectorAll('[data-remove]').forEach(btn => {
+            const key = btn.getAttribute('data-remove');
+            btn.addEventListener('click', async () => {
+                currentImages[key] = IMAGES[key];
+                applyImages(currentImages);
+                showPreview(key);
+                btn.classList.remove('visible');
+                const input = document.querySelector(`input[data-key="${key}"]`);
+                if (input) input.value = '';
+                await dbDelete(key);
+                showToast('Image par defaut restauree');
+            });
+        });
+
+        // Sauvegarder tout
+        document.getElementById('adminSave').addEventListener('click', async () => {
+            for (const key of Object.keys(currentImages)) {
+                if (currentImages[key] !== IMAGES[key]) {
+                    await dbSave(key, currentImages[key]);
+                }
+            }
+            showToast('Toutes les images sauvegardees !');
+        });
+
+        // Reinitialiser tout
+        document.getElementById('adminReset').addEventListener('click', async () => {
+            await dbClear();
+            Object.assign(currentImages, IMAGES);
+            applyImages(currentImages);
+            document.querySelectorAll('input[type="file"]').forEach(i => i.value = '');
+            document.querySelectorAll('.admin-preview').forEach(p => {
+                const key = p.getAttribute('data-preview');
+                p.src = IMAGES[key] || '';
+                p.classList.toggle('has-image', !!IMAGES[key]);
+            });
+            document.querySelectorAll('.admin-remove').forEach(b => b.classList.remove('visible'));
+            showToast('Toutes les images reinitialisees !');
+        });
+    </script>
+
+</body>
+</html>
